@@ -1,0 +1,28 @@
+name: Ponte Dom launch QA (source-only)
+
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'en/**'
+      - 'it/**'
+      - 'scripts/verify-*.mjs'
+      - '.github/workflows/launch-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Existing i18n regression checks
+        run: node scripts/verify-i18n.mjs
+      - name: Launch-readiness source checks
+        run: node scripts/verify-launch-readiness.mjs
