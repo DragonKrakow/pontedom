@@ -1,28 +1,40 @@
-# Ponte Dom property URLs — review branch
+# Ponte Dom — Permanent property references and multilingual slug URLs
 
-Approved candidate route pattern (same stable MongoDB ID in all languages):
+Implementation branch: `feature/seo-property-urls` (frontend) and matching backend branch.
 
-- PL: `/oferty/<MongoDB-ID>/`
-- EN: `/en/properties/<MongoDB-ID>/`
-- IT: `/it/immobili/<MongoDB-ID>/`
+## URL contract
 
-This branch deliberately **does not deploy pages to production**. The generator creates actual HTML for GitHub Pages; it reads existing published records from the Render public API and **never modifies MongoDB**.
+The backend issues a unique, immutable public reference such as `PD-000123`. The real MongoDB `_id` remains the internal API key.
 
-## Review and publishing
+| Language | Example |
+|---|---|
+| Polish | `https://pontedom.pl/oferty/PD-000123-willa-z-basenem-toskania/` |
+| English | `https://pontedom.pl/en/properties/PD-000123-villa-with-pool-tuscany/` |
+| Italian | `https://pontedom.pl/it/immobili/PD-000123-villa-con-piscina-toscana/` |
 
-1. Review localized title and description manually in the Render admin panel.
-2. Add the immutable ID to `config/seo-approved-listings.json`, e.g. `{"507f1f77bcf86cd799439011":["pl","en","it"]}`. Only enter languages with reviewed, complete content; existing translated strings are NOT treated as automatically approved.
-3. Run the manually triggered **Property SEO preview** GitHub Action (or run `node scripts/build-property-pages.mjs --out preview` locally).
-4. Inspect the downloadable preview artifact. It contains the per-language `index.html` files, `seo-listings.json`, and `property-sitemap.xml`. Confirm canonical/hreflang, contents and photos.
-5. On explicit final launch approval, copy the generated pages and manifest to the frontend repo, review the diff, merge and deploy. Keep the existing root-site routing, DNS and Render admin/API intact. Do not copy a blank or partial export over live pages.
-6. Once new pages return HTTP 200 on `pontedom.pl`, consider 301 redirects from legacy Render listing pages. Do NOT redirect before the destination is live.
+The per-language slug is generated from the localized title **once**. Subsequent title edits must reuse the persisted slug registry, not change public URLs. This keeps backlinks and search ranking stable. If changing a published slug becomes necessary, explicitly manage a permanent redirect separately.
 
-Cards use a new same-domain URL only when `/seo-listings.json` confirms that the page exists and the requested language has been published; otherwise they continue linking to the current Render detail pages. This prevents broken links while the rollout is staged.
+## Backend preparation (not deployed)
 
-## Safety and caveats
+1. Review the backend feature branch. New listings automatically get a sequential reference from a MongoDB counter. `publicReference` is unique and immutable in the Listing schema.
+2. Before exporting existing listings, run **once on the backend**: `node scripts/backfill-public-references.js` with `MONGODB_URI` configured. The script updates only listings lacking a reference, is rerunnable, and must be run during a controlled migration.
+3. Ensure the backend branch is released and the public `/api/listings?lang=pl` response includes each property's `publicReference`. Do not merge the frontend redirect strategy first.
 
-- The API currently exposes localized strings but **does not track human translation approval**, so this workflow uses an explicit allowlist to prevent low-quality language pages from being indexed.
-- Missing/unpublished records never get new HTML. A failed or empty API response aborts rather than deleting existing live pages.
-- A sold/withdrawn property handling policy and legacy redirect plan still require review.
-- GitHub Pages can serve static directories with `index.html`, but a correct 404 response depends on only publishing verified paths.
-- Do not use page previews as evidence that production deployment or GSC indexing has succeeded.
+## Frontend staging and review
+
+1. Confirm real titles and descriptions in the admin panel for each language. Automated translations do not count as reviewed.
+2. In `config/seo-approved-listings.json`, allowlist each approved MongoDB ID and language: `{"507f1f77bcf86cd799439011":["pl","en","it"]}`. This is an example, not a real listing.
+3. Keep the durable, reviewed `config/seo-property-paths.json` slug registry under version control. It starts as `{}`. For each export, copy the generated `seo-property-paths.json` back into that config file **before the next export**, preserving existing public slugs.
+4. Trigger GitHub Actions → **Property SEO preview** in the feature branch, or run `node --test scripts/test-property-pages.mjs`, then `node scripts/build-property-pages.mjs --out property-preview`.
+5. Download the preview artifact. It contains actual HTML pages, `seo-listings.json` (IDs mapped to ready localized URLs), `seo-property-paths.json`, and `property-sitemap.xml`. Check translations, photos, canonical and reciprocal hreflang, schema, page titles, accessibility, mobile design, and the published status of each property.
+6. Only after launch approval, carefully publish the reviewed generated directories, manifest and sitemap into the GitHub Pages frontend and verify HTTP 200 on each URL. A missing manifest always falls back to existing Render details; it must never cause a broken link.
+
+### Safety gates
+
+- No automatic production writes or DNS changes in the preview workflow.
+- No redirect from Render until the corresponding new URL returns a verified 200.
+- No blank API response is allowed to silently erase previously published pages.
+- A title change must not change the path; missing translations are omitted from language alternates and sitemap.
+- Sold/withdrawn property removal rules and redirect history require an explicit policy before launch.
+- Existing frontend map, view modes, language selector, forms and GA4 remain as before.
+- First release should be manually approved and monitored in Search Console.
