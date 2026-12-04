@@ -14,7 +14,9 @@ const labels={
 };
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean=s=>String(s??'').trim();
-const urlFor=(id,lang)=>BASE+'/'+URL_PREFIX[lang]+'/'+id+'/';
+const urlFor=(ref,slug,lang)=>BASE+'/'+URL_PREFIX[lang]+'/'+ref+'-'+slug+'/';
+const validRef=ref=>/^PD-[0-9]{6,}$/.test(ref);
+const slugify=value=>clean(value).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ł/g,'l').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,72).replace(/-+$/,'');
 const validId=id=>/^[0-9a-f]{24}$/i.test(id);
 const photoUrl=p=>typeof p==='string'?p:p?.url;
 const safePhoto=p=>{try{const u=new URL(photoUrl(p));return u.protocol==='https:'?u.href:''}catch{return ''}};
@@ -25,13 +27,13 @@ const safeMoney=(value,currency,lang)=>{
 const asNumber=v=>Number.isFinite(Number(v))&&Number(v)>0?Number(v):null;
 const textFor=(item,field,lang)=>clean(item['localized'+field]?.[lang]);
 const isApproved=(approval,id,lang)=>Array.isArray(approval[id])&&approval[id].includes(lang);
-const template=(item,id,lang,versions)=>{
+const template=(item,id,lang,versions,paths)=>{
  const t=labels[lang],title=textFor(item,'Title',lang),desc=textFor(item,'Description',lang);
  const location=clean(item.localizedAddress?.[lang]||item.address);
- const siteUrl=urlFor(id,lang);
+ const siteUrl=urlFor(paths.reference,paths.slugs[lang],lang);
  const image=(item.photos||[]).map(safePhoto).find(Boolean)||'';
  const headDesc=desc.replace(/\s+/g,' ').slice(0,160);
- const alternates=versions.map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+esc(urlFor(id,l))+'">').join('\n');
+ const alternates=versions.map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+esc(urlFor(paths.reference,paths.slugs[l],l))+'">').join('\n');
  const price=safeMoney(item.price,item.currency,lang);
  const imageHtml=image?'<img class="hero" src="'+esc(image)+'" alt="'+esc(title)+'" loading="eager">':'';
  const facts=[[t.price,price],[t.area,asNumber(item.areaM2)?item.areaM2+' m²':null],[t.beds,asNumber(item.bedrooms)],[t.baths,asNumber(item.bathrooms)],[t.location,location]].filter(x=>x[1]!==null&&x[1]!=='').map(([k,v])=>'<div class="fact"><small>'+esc(k)+'</small><strong>'+esc(v)+'</strong></div>').join('');
@@ -54,9 +56,9 @@ ${image?'<meta property="og:image" content="'+esc(image)+'">':''}
 *{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;color:#14263e;background:#fafcff;line-height:1.6}header{background:#fff;border-bottom:1px solid #e6edf4;padding:18px max(20px,calc((100vw - 1100px)/2))}a{color:#0369a1}header a{text-decoration:none;font-weight:700;font-size:23px}main{max-width:1100px;margin:32px auto;padding:0 20px}.back{display:inline-block;margin-bottom:20px}h1{font-size:clamp(28px,4vw,43px);line-height:1.2}.hero{display:block;width:100%;max-height:570px;object-fit:cover;border-radius:20px;background:#e6edf4}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin:25px 0}.fact{background:white;border:1px solid #e6edf4;border-radius:14px;padding:15px}.fact small{display:block;color:#64748b}.fact strong{font-size:19px}.desc{white-space:pre-line;background:#fff;padding:22px;border-radius:15px}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.gallery img{width:100%;height:180px;object-fit:cover;border-radius:12px}.lang a{margin-right:15px}.cta{display:inline-block;margin:20px 0;background:#0284c7;color:white;text-decoration:none;padding:14px 20px;border-radius:10px;font-weight:700}
 </style></head><body>
 <header><a href="/">Ponte Dom</a></header><main><a class="back" href="/?lang=${lang}">← ${esc(t.back)}</a>
-<nav class="lang" aria-label="Languages">${versions.map(l=>'<a href="'+esc(urlFor(id,l))+'"'+(l===lang?' aria-current="page"':'')+'>'+l.toUpperCase()+'</a>').join('')}</nav>
+<nav class="lang" aria-label="Languages">${versions.map(l=>'<a href="'+esc(urlFor(paths.reference,paths.slugs[l],l))+'"'+(l===lang?' aria-current="page"':'')+'>'+l.toUpperCase()+'</a>').join('')}</nav>
 <h1>${esc(title)}</h1>${imageHtml}
-<div class="facts">${facts}<div class="fact"><small>${esc(t.ref)}</small><strong>${esc(id)}</strong></div></div>
+<div class="facts">${facts}<div class="fact"><small>${esc(t.ref)}</small><strong>${esc(paths.reference)}</strong></div></div>
 <h2>${esc(t.desc)}</h2><p class="desc">${esc(desc)}</p>
 ${gallery?'<div class="gallery">'+gallery+'</div>':''}
 <a class="cta" href="/#contact">${esc(t.contact)}</a>
@@ -67,6 +69,9 @@ const arg=(flag,def)=>{const p=args.indexOf(flag);return p<0?def:args[p+1]};
 const out=resolve(arg('--out','seo-preview'));
 const input=arg('--input',null);
 const approvals=JSON.parse(await readFile(resolve(arg('--approvals','config/seo-approved-listings.json')),'utf8'));
+const registryPath=resolve(arg('--registry','config/seo-property-paths.json'));
+const registry=JSON.parse(await readFile(registryPath,'utf8'));
+if(!registry||typeof registry!=='object'||Array.isArray(registry))throw Error('Slug registry must be an object');
 if(!approvals||typeof approvals!=='object'||Array.isArray(approvals))throw Error('Approvals must be an object');
 let listings;
 if(input){listings=JSON.parse(await readFile(resolve(input),'utf8'));}
@@ -88,22 +93,41 @@ for(const item of listings){
  byId.set(id,item);
 }
 const manifest={};
+const nextRegistry=structuredClone(registry);
+const usedReferences=new Map();
+const usedPaths=new Set();
 let pages=0;
 for(const [id,item] of byId){
  if(item.published===false)continue;
  const versions=LANGS.filter(lang=>isApproved(approvals,id,lang)&&textFor(item,'Title',lang)&&textFor(item,'Description',lang));
  if(!versions.length)continue;
- manifest[id]=versions;
+ const reference=clean(item.publicReference);
+ if(!validRef(reference))throw Error('Approved listing '+id+' requires persisted publicReference from backend');
+ if(usedReferences.has(reference))throw Error('Duplicate publicReference '+reference);
+ usedReferences.set(reference,id);
+ const previous=nextRegistry[id]||{};
+ if(previous.reference && previous.reference!==reference)throw Error('Existing public reference changed for '+id);
+ const paths={reference,slugs:{...(previous.slugs||{})}};
  for(const lang of versions){
-  const dir=join(out,...URL_PREFIX[lang].split('/'),id);
+   if(!paths.slugs[lang])paths.slugs[lang]=slugify(textFor(item,'Title',lang));
+   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(paths.slugs[lang]))throw Error('Invalid slug for '+id+' '+lang);
+   const fullPath=URL_PREFIX[lang]+'/'+reference+'-'+paths.slugs[lang];
+   if(usedPaths.has(fullPath))throw Error('Duplicate public path '+fullPath);
+   usedPaths.add(fullPath);
+ }
+ nextRegistry[id]=paths;
+ manifest[id]={reference,urls:Object.fromEntries(versions.map(lang=>[lang,'/'+URL_PREFIX[lang]+'/'+reference+'-'+paths.slugs[lang]+'/']))};
+ for(const lang of versions){
+  const dir=join(out,...URL_PREFIX[lang].split('/'),reference+'-'+paths.slugs[lang]);
   await mkdir(dir,{recursive:true});
-  await writeFile(join(dir,'index.html'),template(item,id,lang,versions));
+  await writeFile(join(dir,'index.html'),template(item,id,lang,versions,paths));
   pages++;
  }
 }
 await mkdir(out,{recursive:true});
 await writeFile(join(out,'seo-listings.json'),JSON.stringify(manifest,null,2)+'\n');
-const urls=Object.entries(manifest).flatMap(([id,langs])=>langs.map(lang=>urlFor(id,lang)));
+await writeFile(join(out,'seo-property-paths.json'),JSON.stringify(nextRegistry,null,2)+'\n');
+const urls=Object.values(manifest).flatMap(({urls})=>Object.values(urls));
 await writeFile(join(out,'property-sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n');
 console.log('SEO export:',pages,'pages from',Object.keys(manifest).length,'approved properties;',listings.length,'published API records inspected.');
 if(pages===0)console.log('No listings approved yet; add IDs and approved languages to config/seo-approved-listings.json.');
