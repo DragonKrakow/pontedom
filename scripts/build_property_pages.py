@@ -272,11 +272,9 @@ def build(by_lang, root):
         folder = root / prefix
         if folder.is_dir():
             for child in folder.iterdir():
-                if child.is_dir() and REF_RE.match(child.name.split("-", 2)[0] + "-" + child.name.split("-", 2)[1]
-                                                   if child.name.count("-") >= 2 else ""):
-                    # Only remove generated PD-######-* directories.
-                    if re.fullmatch(r"PD-[0-9]{6,}-[a-z0-9-]+", child.name):
-                        shutil.rmtree(child)
+                # Remove only the pages that this generator owns, never other site assets.
+                if child.is_dir() and re.fullmatch(r"PD-[0-9]{6,}-[a-z0-9-]+", child.name):
+                    shutil.rmtree(child)
     for relative, page in pages.items():
         dest = root / relative
         dest.parent.mkdir(parents=True, exist_ok=True)
