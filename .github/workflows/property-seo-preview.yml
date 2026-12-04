@@ -1,0 +1,22 @@
+name: Property SEO preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate URL logic and metadata
+        run: node --test scripts/test-property-pages.mjs
+      - name: Export approved property pages (no production deployment)
+        run: node scripts/build-property-pages.mjs --out property-preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pontedom-property-seo-preview
+          path: property-preview/
+          retention-days: 7
