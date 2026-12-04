@@ -1,5 +1,11 @@
 name: Property SEO preview
 on:
+  pull_request:
+    paths:
+      - 'scripts/build-property-pages.mjs'
+      - 'scripts/test-property-pages.mjs'
+      - 'config/seo-*'
+      - '.github/workflows/property-seo-preview.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,11 +17,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate URL logic and metadata
+      - name: Validate URL logic and metadata using local fixtures
         run: node --test scripts/test-property-pages.mjs
-      - name: Export approved property pages (no production deployment)
+      - name: Export approved property pages (manual preview only, no production deployment)
+        if: github.event_name == 'workflow_dispatch'
         run: node scripts/build-property-pages.mjs --out property-preview
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
         with:
           name: pontedom-property-seo-preview
           path: property-preview/
