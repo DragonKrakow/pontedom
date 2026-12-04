@@ -1,0 +1,28 @@
+[
+  {
+    "_id": "507f1f77bcf86cd799439011",
+    "publicReference": "PD-000123",
+    "published": true,
+    "localizedTitle": {
+      "pl": "Willa z basenem w Toskanii",
+      "en": "Villa with pool in Tuscany",
+      "it": "Villa con piscina in Toscana"
+    },
+    "localizedDescription": {
+      "pl": "Przestronna willa z prywatnym basenem i ogrodem. Przykładowa oferta testowa.",
+      "en": "Spacious villa with a private pool and garden. Synthetic testing data.",
+      "it": "Villa spaziosa con piscina privata e giardino. Dati di prova sintetici."
+    },
+    "localizedAddress": {
+      "pl": "Toskania, Włochy",
+      "en": "Tuscany, Italy",
+      "it": "Toscana, Italia"
+    },
+    "price": 300000,
+    "currency": "EUR",
+    "areaM2": 145,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "photos": []
+  }
+]

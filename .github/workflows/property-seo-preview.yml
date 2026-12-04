@@ -1,0 +1,45 @@
+name: Property SEO preview
+on:
+  pull_request:
+    paths:
+      - 'scripts/build-property-pages.mjs'
+      - 'scripts/test-property-pages.mjs'
+      - 'config/seo-*'
+      - 'tests/fixtures/seo-preview-*'
+      - '.github/workflows/property-seo-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate URL logic and metadata using local fixtures
+        run: node --test scripts/test-property-pages.mjs
+      - name: Generate synthetic staging property pages (not real inventory)
+        run: |
+          node scripts/build-property-pages.mjs \
+            --input tests/fixtures/seo-preview-listings.json \
+            --approvals tests/fixtures/seo-preview-approvals.json \
+            --out synthetic-property-preview
+          test -f synthetic-property-preview/oferty/PD-000123-willa-z-basenem-w-toskanii/index.html
+          test -f synthetic-property-preview/en/properties/PD-000123-villa-with-pool-in-tuscany/index.html
+          test -f synthetic-property-preview/it/immobili/PD-000123-villa-con-piscina-in-toscana/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pontedom-synthetic-property-staging-only
+          path: synthetic-property-preview/
+          retention-days: 7
+      - name: Export actually approved inventory (manual preview only, not deployed)
+        if: github.event_name == 'workflow_dispatch'
+        run: node scripts/build-property-pages.mjs --out property-preview
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: pontedom-reviewed-inventory-preview
+          path: property-preview/
+          retention-days: 7
