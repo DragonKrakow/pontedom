@@ -17,7 +17,7 @@ The per-language slug is generated from the localized title **once**. Subsequent
 ## Backend preparation (not deployed)
 
 1. Review the backend feature branch. New listings automatically get a sequential reference from a MongoDB counter. `publicReference` is unique and immutable in the Listing schema.
-2. Before exporting existing listings, run **once on the backend**: `node scripts/backfill-public-references.js` with `MONGODB_URI` configured. The script updates only listings lacking a reference, is rerunnable, and must be run during a controlled migration.
+2. Before exporting existing listings, first run `node scripts/backfill-public-references.js --dry-run` using the intended production `MONGODB_URI` to inspect counts without changing data. After reviewing the output and taking a database backup, deliberately run `node scripts/backfill-public-references.js --apply` once during a controlled migration. The script updates only listings lacking a reference, is rerunnable, and must be run during a controlled migration.
 3. Ensure the backend branch is released and the public `/api/listings?lang=pl` response includes each property's `publicReference`. Do not merge the frontend redirect strategy first.
 
 ## Frontend staging and review
@@ -38,3 +38,20 @@ The per-language slug is generated from the localized title **once**. Subsequent
 - Sold/withdrawn property removal rules and redirect history require an explicit policy before launch.
 - Existing frontend map, view modes, language selector, forms and GA4 remain as before.
 - First release should be manually approved and monitored in Search Console.
+
+## Phase 2 — staging verification (4 December 2026)
+
+- The GitHub Actions `Property SEO preview` pull-request job generates **synthetic** fixtures into a downloadable artifact named `pontedom-synthetic-property-staging-only`. These invented property details are never intended for production.
+- The synthetic fixture must produce three PL/EN/IT HTML pages at the reference-plus-slug paths, with their own canonical URL, reciprocal hreflang, semantic headings and a generated property sitemap.
+- URL stability is checked using a generated `seo-property-paths.json` registry, which must be reviewed and copied back into `config/seo-property-paths.json` before subsequent production exports.
+- The backend adds dedicated reference-allocation tests and a dry-run migration gate. **No production migration was executed by these jobs.**
+- Review the synthetic preview from Actions and confirm that the new property layout matches Pontedom brand expectations before enabling a real-listing preview.
+
+### Required checks before production
+
+1. Confirm backup and current MongoDB listing count; inspect `--dry-run` output for references already assigned and malformed references.
+2. Deploy the backend change and run the intentional `--apply` migration only after data/index verification.
+3. Review *real* PL/EN/IT translations and add approved Mongo IDs to the allowlist. Do not approve auto-translations solely because text exists.
+4. Trigger the manual inventory preview and inspect a few real listings; verify no unpublished data is present.
+5. Check every new public URL returns HTTP 200 on the final site, with canonical, hreflang, sitemap and responsive design.
+6. Only after these checks may cards be switched and legacy Render links redirected; never publish the synthetic example.
