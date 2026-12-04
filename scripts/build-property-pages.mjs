@@ -40,27 +40,27 @@ const template=(item,id,lang,versions)=>{
  if(image)data.image=image;
  if(Number.isFinite(Number(item.price))&&Number(item.price)>0)data.offers={'@type':'Offer',price:Number(item.price),priceCurrency:/^[A-Z]{3}$/.test(item.currency||'')?item.currency:'EUR'};
  const json=JSON.stringify(data).replace(/</g,'\\u003c');
- return \`<!doctype html>
-<html lang="\${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>\${esc(title)} | Ponte Dom</title><meta name="description" content="\${esc(headDesc)}">
-<link rel="canonical" href="\${esc(siteUrl)}">
-\${alternates}
+ return `<!doctype html>
+<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} | Ponte Dom</title><meta name="description" content="${esc(headDesc)}">
+<link rel="canonical" href="${esc(siteUrl)}">
+${alternates}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ponte Dom">
-<meta property="og:title" content="\${esc(title)}"><meta property="og:description" content="\${esc(headDesc)}">
-<meta property="og:url" content="\${esc(siteUrl)}">
-\${image?'<meta property="og:image" content="'+esc(image)+'">':''}
-<script type="application/ld+json">\${json}</script>
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(headDesc)}">
+<meta property="og:url" content="${esc(siteUrl)}">
+${image?'<meta property="og:image" content="'+esc(image)+'">':''}
+<script type="application/ld+json">${json}</script>
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;color:#14263e;background:#fafcff;line-height:1.6}header{background:#fff;border-bottom:1px solid #e6edf4;padding:18px max(20px,calc((100vw - 1100px)/2))}a{color:#0369a1}header a{text-decoration:none;font-weight:700;font-size:23px}main{max-width:1100px;margin:32px auto;padding:0 20px}.back{display:inline-block;margin-bottom:20px}h1{font-size:clamp(28px,4vw,43px);line-height:1.2}.hero{display:block;width:100%;max-height:570px;object-fit:cover;border-radius:20px;background:#e6edf4}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin:25px 0}.fact{background:white;border:1px solid #e6edf4;border-radius:14px;padding:15px}.fact small{display:block;color:#64748b}.fact strong{font-size:19px}.desc{white-space:pre-line;background:#fff;padding:22px;border-radius:15px}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.gallery img{width:100%;height:180px;object-fit:cover;border-radius:12px}.lang a{margin-right:15px}.cta{display:inline-block;margin:20px 0;background:#0284c7;color:white;text-decoration:none;padding:14px 20px;border-radius:10px;font-weight:700}
 </style></head><body>
-<header><a href="/">Ponte Dom</a></header><main><a class="back" href="/?lang=\${lang}">← \${esc(t.back)}</a>
-<nav class="lang" aria-label="Languages">\${versions.map(l=>'<a href="'+esc(urlFor(id,l))+'"'+(l===lang?' aria-current="page"':'')+'>'+l.toUpperCase()+'</a>').join('')}</nav>
-<h1>\${esc(title)}</h1>\${imageHtml}
-<div class="facts">\${facts}<div class="fact"><small>\${esc(t.ref)}</small><strong>\${esc(id)}</strong></div></div>
-<h2>\${esc(t.desc)}</h2><p class="desc">\${esc(desc)}</p>
-\${gallery?'<div class="gallery">'+gallery+'</div>':''}
-<a class="cta" href="/#contact">\${esc(t.contact)}</a>
-</main></body></html>\`;
+<header><a href="/">Ponte Dom</a></header><main><a class="back" href="/?lang=${lang}">← ${esc(t.back)}</a>
+<nav class="lang" aria-label="Languages">${versions.map(l=>'<a href="'+esc(urlFor(id,l))+'"'+(l===lang?' aria-current="page"':'')+'>'+l.toUpperCase()+'</a>').join('')}</nav>
+<h1>${esc(title)}</h1>${imageHtml}
+<div class="facts">${facts}<div class="fact"><small>${esc(t.ref)}</small><strong>${esc(id)}</strong></div></div>
+<h2>${esc(t.desc)}</h2><p class="desc">${esc(desc)}</p>
+${gallery?'<div class="gallery">'+gallery+'</div>':''}
+<a class="cta" href="/#contact">${esc(t.contact)}</a>
+</main></body></html>`;
 };
 const args=process.argv.slice(2);
 const arg=(flag,def)=>{const p=args.indexOf(flag);return p<0?def:args[p+1]};
