@@ -1149,7 +1149,16 @@
             } catch (_) { return url; }
         }
 
+        // Generated manifest lists only published, reviewed same-domain pages.
+        // Fall back to the existing Render link until a page is published.
+        let seoPublishedListings = {};
         function getListingHref(listing) {
+            const id = String(listing?.id ?? listing?._id ?? '').trim();
+            const publicPage = seoPublishedListings[id]?.urls?.[currentLang];
+            if (/^[0-9a-f]{24}$/i.test(id) && typeof publicPage === 'string'
+                && /^\/(?:oferty|en\/properties|it\/immobili)\/PD-[0-9]{6,}-[a-z0-9-]+\/$/.test(publicPage)) {
+                return publicPage;
+            }
             const rawUrl = extractTextValue(listing?.url, listing?.href, listing?.detailUrl, listing?.externalUrl);
             if (rawUrl) return withListingLanguage(sanitizeHttpUrl(rawUrl, API_BASE));
 
@@ -1451,6 +1460,16 @@
             try {
                 remoteListingsState.attempted = true;
                 remoteListingsState.failed = false;
+                // Manifest is optional. Failed fetches must preserve legacy listing links.
+                try {
+                    const manifestResponse = await fetch('/seo-listings.json', { cache: 'no-store' });
+                    seoPublishedListings = manifestResponse.ok ? await manifestResponse.json() : {};
+                    if (!seoPublishedListings || typeof seoPublishedListings !== 'object' || Array.isArray(seoPublishedListings)) {
+                        seoPublishedListings = {};
+                    }
+                } catch (_) {
+                    seoPublishedListings = {};
+                }
                 const response = await fetch(`${API_BASE}/api/listings?lang=${encodeURIComponent(requestedLanguage)}&ts=${Date.now()}`, { cache: "no-store" });
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 const payload = await response.json();
