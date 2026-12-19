@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ponte Dom: il portale immobiliare che aiuta le agenzie italiane a raggiungere compratori in Polonia. Abbonamento con immobili illimitati, supporto linguistico e strumenti digitali dedicati.">
+<meta name="theme-color" content="#08243f">
+<link rel="canonical" href="https://pontedom.pl/it/agenzie/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Ponte Dom | Area Agenzie">
+<meta property="og:description" content="Porta i tuoi immobili davanti a nuovi compratori in Polonia. Scopri il progetto Ponte Dom e l'offerta per le agenzie italiane.">
+<meta property="og:url" content="https://pontedom.pl/it/agenzie/">
+<meta property="og:image" content="https://pontedom.pl/logo.jpeg">
+<title>Ponte Dom | Area Agenzie – Porta i tuoi immobili in Polonia</title>
+<style>
+:root{
+ --green:#08243f;--green2:#173b5b;--mint:#f2eee6;--cream:#fbfaf6;--gold:#b99a69;
+ --ink:#172b40;--muted:#6d7883;--line:#e7e1d7;--white:#fff;--rose:#c92332;
+ --shadow:0 20px 55px rgba(8,36,63,.10);--radius:13px;--max:1160px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.container{width:min(var(--max),calc(100% - 44px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(228,233,229,.8)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.04em;font-size:1.35rem;color:var(--green)}
+.brand-mark{width:34px;height:34px;border-radius:2px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:19px;font-weight:900;border-bottom:3px solid var(--gold)}
+.navlinks{display:flex;gap:27px;color:#52635d;font-size:.92rem}.navlinks a:hover{color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:4px;border:1px solid transparent;background:var(--green);color:white;font-weight:750;cursor:pointer;transition:.2s}
+.btn:hover{background:#0b302a;transform:translateY(-1px)}.btn.secondary{background:#fff;color:var(--green);border-color:#d8d0c2}.btn.secondary:hover{background:var(--mint)}
+.btn.small{padding:10px 17px;font-size:.9rem}.mobile-toggle{display:none;background:none;border:0;color:var(--green);font-size:1.6rem}
+.hero{background:linear-gradient(120deg,#f8f7f0 0%,#f7f4ed 60%,#e3eee8 100%);overflow:hidden;padding:78px 0 74px}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:44px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green2);font-weight:800;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase}
+.eyebrow:before{content:"";width:24px;height:2px;background:var(--gold)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.6rem,5vw,4.7rem);line-height:1.04;letter-spacing:-.055em;color:var(--green);margin:19px 0 22px;max-width:680px}
+.hero p.lead{font-size:1.18rem;line-height:1.7;color:#52645d;max-width:590px;margin:0 0 28px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap}.micro{font-size:.86rem;color:#718079;margin-top:18px}
+.hero-art{position:relative;min-width:0}.hero-art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 22px 26px rgba(28,64,52,.10))}
+.trust-row{display:flex;gap:24px;flex-wrap:wrap;margin-top:36px;color:#52645d;font-size:.9rem}.trust-row span{display:flex;align-items:center;gap:8px}.check{color:var(--green2);font-weight:900}
+section{padding:86px 0}.section-soft{background:var(--cream)}.section-green{background:var(--green);color:white}
+.section-head{max-width:740px;margin:0 auto 46px;text-align:center}.section-head .eyebrow{justify-content:center}.section-head h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,3.7vw,3.15rem);line-height:1.12;letter-spacing:-.045em;color:var(--green);margin:16px 0}
+.section-head p{font-size:1.06rem;color:var(--muted);margin:0}.section-green .section-head h2{color:white}.section-green .section-head p{color:#d2e0d9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}.stat{padding:25px;border:1px solid var(--line);border-radius:18px;background:#fff}.stat strong{display:block;color:var(--green);font-size:1.45rem;letter-spacing:-.03em}.stat span{font-size:.9rem;color:var(--muted)}
+.market-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.market-copy h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,3.4vw,3rem);line-height:1.13;letter-spacing:-.04em;color:var(--green);margin:16px 0}.market-copy p{color:var(--muted);font-size:1.04rem}.market-visual svg{width:100%;height:auto;display:block}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{padding:27px;border:1px solid var(--line);border-radius:4px;background:#fff;box-shadow:0 8px 26px rgba(9,36,66,.035)}.feature-icon{width:46px;height:46px;border-radius:14px;background:var(--mint);display:grid;place-items:center;color:var(--green);font-size:1.35rem;margin-bottom:19px}.feature h3{font-size:1.1rem;color:var(--green);margin:0 0 9px}.feature p{font-size:.94rem;color:var(--muted);margin:0}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.product-copy h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,3.4vw,3rem);line-height:1.12;letter-spacing:-.045em;color:var(--green);margin:14px 0}.product-copy p{color:var(--muted)}.product-copy ul{list-style:none;padding:0;margin:22px 0}.product-copy li{margin:11px 0;display:flex;gap:11px;color:#465a52}.product-copy li:before{content:"✓";font-weight:900;color:var(--green2)}
+.dashboard-frame{background:#fff;border:1px solid #e7e1d7;border-radius:5px;overflow:hidden;box-shadow:var(--shadow)}.dashboard-frame svg{display:block;width:100%;height:auto}
+.offer-wrap{max-width:900px;margin:auto}.offer-card{background:#fff;border-radius:5px;box-shadow:0 24px 70px rgba(0,0,0,.18);overflow:hidden;color:var(--ink)}
+.offer-top{background:#f5f2eb;padding:32px 38px;display:flex;justify-content:space-between;align-items:center;gap:20px}.offer-top h3{font-size:1.5rem;color:var(--green);margin:0}.offer-top p{color:var(--muted);margin:5px 0 0}.offer-tag{background:#eee8dc;color:var(--green);font-weight:800;padding:8px 13px;border-radius:4px;font-size:.8rem;white-space:nowrap}
+.offer-main{padding:34px 38px}.price-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.price{font-size:clamp(3.2rem,7vw,5.1rem);font-weight:850;letter-spacing:-.07em;color:var(--green);line-height:1}.per{color:var(--muted);font-weight:650}.price-note{margin-top:9px;color:var(--muted);font-size:.9rem}
+.offer-includes{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin:30px 0}.include{display:flex;gap:10px;color:#42564e;font-size:.94rem}.include b{color:var(--green)}
+.registration-fee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}.registration-fee strong{color:var(--green);font-size:1.22rem}.registration-fee span{display:block;color:var(--muted);font-size:.9rem}.registration-fee .fee{font-size:1.7rem;font-weight:850;white-space:nowrap}
+.terms{background:#fff8e9;border:1px solid #f1e1bd;padding:17px 19px;border-radius:15px;margin:22px 0;color:#685633;font-size:.9rem}.offer-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 38px 34px}.offer-bottom p{font-size:.85rem;color:var(--muted);margin:0}
+.offer-footnote{font-size:.78rem;color:#cbd9d1;text-align:center;margin:19px auto 0;max-width:760px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}.step{padding:26px;background:#fff;border:1px solid var(--line);border-radius:18px}.step:before{counter-increment:step;content:"0" counter(step);display:block;color:var(--gold);font-size:1.55rem;font-weight:850;margin-bottom:14px}.step h3{color:var(--green);margin:0 0 8px}.step p{color:var(--muted);font-size:.93rem;margin:0}
+.faq{max-width:850px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:19px 0}.faq summary{font-weight:750;color:var(--green);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}.faq summary:after{content:"+";font-size:1.3rem}.faq details[open] summary:after{content:"−"}.faq details p{color:var(--muted);margin:12px 0 0}
+.final-cta{background:linear-gradient(120deg,#f7f4ed,#eeece5);padding:72px 0;text-align:center}.final-cta h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.1rem,4vw,3.3rem);line-height:1.1;color:var(--green);letter-spacing:-.045em;max-width:760px;margin:15px auto}.final-cta p{color:var(--muted);max-width:650px;margin:0 auto 25px}
+footer{background:#102f29;color:#d4e0da;padding:36px 0}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.footer-brand{font-weight:850;font-size:1.15rem;color:#fff}.footer-small{font-size:.82rem;color:#aabdb3}
+@media(max-width:850px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:20px 24px;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.show{display:flex}.mobile-toggle{display:block}.nav>.btn{display:none}.hero-grid,.market-grid,.product-grid{grid-template-columns:1fr}.hero{padding:55px 0}.hero-art{max-width:650px;margin:auto}.features{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.offer-includes{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.container{width:min(100% - 30px,var(--max))}section{padding:64px 0}.features{grid-template-columns:1fr}.offer-top,.offer-main{padding:25px 22px}.offer-top{align-items:flex-start;flex-direction:column}.offer-bottom{padding:0 22px 25px;align-items:flex-start;flex-direction:column}.offer-includes{grid-template-columns:1fr}.registration-fee{align-items:flex-start;flex-direction:column}.registration-fee .fee{font-size:1.5rem}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero-actions .btn{width:100%}.trust-row{gap:12px;flex-direction:column}}
+
+/* Ponte Dom brand signature: navy architecture, ivory canvas, gold details, Italian tricolour */
+.brand img{max-height:54px}
+.nav{border-bottom:0}
+.brand:after{content:"";position:absolute}
+.hero{background:linear-gradient(135deg,#fbfaf6 0%,#f4f0e8 72%,#eee8dc 100%)}
+.eyebrow:before{background:linear-gradient(90deg,#087448 0 33%,#fff 33% 66%,#c92332 66% 100%);height:3px}
+.btn{background:#08243f;border-color:#08243f}
+.btn:hover{background:#173b5b}
+.btn.secondary{background:transparent;color:#08243f;border-color:#b99a69}
+.btn.secondary:hover{background:#f2eee6}
+.feature-icon{background:#f2eee6;color:#08243f;border:1px solid #e7e1d7}
+.offer-tag{background:#f2eee6;color:#08243f;border-left:3px solid #087448;border-right:3px solid #c92332}
+.section-green{background:#08243f}
+.registration-fee{border-color:#e7e1d7}
+
+
+/* Video introduttivo in apertura pagina */
+.intro-video{padding:62px 0 70px;background:#fff}
+.intro-video-head{max-width:780px;margin:0 auto 28px;text-align:center}
+.intro-video-head .eyebrow{justify-content:center}
+.intro-video-head h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,3.5vw,2.8rem);line-height:1.12;letter-spacing:-.04em;color:#08243f;margin:14px 0 12px}
+.intro-video-head p{color:#6d7883;font-size:1.02rem;margin:0}
+.video-frame{width:min(900px,100%);margin:0 auto;aspect-ratio:16/9;background:#08243f;border:1px solid #e7e1d7;box-shadow:0 20px 55px rgba(8,36,63,.12);overflow:hidden;position:relative}
+.video-frame video{width:100%;height:100%;border:0;display:block;object-fit:contain}
+.video-caption{text-align:center;color:#6d7883;font-size:.84rem;margin:15px auto 0}
+@media(max-width:560px){.intro-video{padding:45px 0 52px}.intro-video-head{margin-bottom:20px}}
+
+
+/* Responsive and keyboard accessibility; preserve the supplied design. */
+[hidden]{display:none!important}
+section[id]{scroll-margin-top:94px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b99a69;outline-offset:4px}
+.mobile-register{display:none}
+.navlinks{gap:clamp(10px,1.35vw,22px);align-items:center}
+.nav>.btn{white-space:nowrap}
+.footer-small a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1100px){
+  .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:20px 24px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line);gap:18px}
+  .navlinks.show{display:flex}.mobile-toggle{display:block}.nav>.btn{display:none}
+  .mobile-register{display:inline-flex;font-weight:750;color:#08243f}
+}
+@media(max-width:560px){.hero-actions .btn{width:100%}.video-frame{min-height:180px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="container nav">
+  <a class="brand" href="#inizio"><img src="../../logo.jpeg" alt="Ponte Dom" style="width:178px;height:auto;display:block;object-fit:contain"></a>
+  <nav class="navlinks" id="navlinks" aria-label="Navigazione della pagina"><a href="#video-introduttivo">Il progetto</a><a href="#opportunita">Il mercato</a><a href="#vantaggi">Per le agenzie</a><a href="#strumenti">Strumenti digitali</a><a href="#offerta">Offerta</a><a href="#faq">FAQ</a><a href="./iscrizione/" data-register class="mobile-register">Iscrivi la tua agenzia</a></nav>
+  <a class="btn small" href="./iscrizione/" data-register>Iscrivi la tua agenzia</a>
+  <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Apri il menu" aria-controls="navlinks" aria-expanded="false">☰</button>
+ </div>
+</header>
+
+<main id="inizio">
+<section class="intro-video" id="video-introduttivo" aria-labelledby="video-title">
+ <div class="container">
+  <div class="intro-video-head">
+   <div class="eyebrow">Ponte Dom · Il progetto</div>
+   <h2 id="video-title">Scopri come raggiungere il mercato immobiliare polacco</h2>
+   <p>Guarda la presentazione: ti spieghiamo come funziona Ponte Dom e come può aiutare la tua agenzia a entrare in contatto con nuovi potenziali acquirenti.</p>
+  </div>
+  <div class="video-frame" id="video-frame">
+   <video controls playsinline preload="none" poster="./media/pontedom-fimaa-poster.jpg" aria-label="Presentazione video di Ponte Dom per le agenzie immobiliari italiane">
+    <source src="./media/pontedom-fimaa.mp4" type="video/mp4">
+    <track kind="subtitles" src="./media/pontedom-fimaa.vtt" srclang="it" label="Italiano" default>
+    Il tuo browser non supporta la riproduzione video. <a href="./media/pontedom-fimaa.mp4">Scarica la presentazione.</a>
+   </video>
+  </div>
+  <p id="video-error" class="video-caption" role="status" hidden>Se la riproduzione non è disponibile, <a href="./media/pontedom-fimaa.mp4" style="text-decoration:underline">scarica il video</a>.</p>
+  <p class="video-caption">Presentazione di Ponte Dom per le agenzie immobiliari italiane</p>
+ </div>
+</section>
+<section class="hero">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow">Italia incontra Polonia</div>
+   <h1>Porta i tuoi immobili davanti a nuovi compratori in Polonia.</h1>
+   <p class="lead">Ponte Dom è il portale immobiliare che mette in contatto le agenzie italiane con persone polacche interessate ad acquistare una proprietà in Italia.</p>
+   <div class="hero-actions"><a class="btn" href="./iscrizione/" data-register>Entra in Ponte Dom <span>→</span></a><a class="btn secondary" href="#vantaggi">Scopri come funziona</a></div>
+   <div class="micro">La tua agenzia resta in Italia. Noi ti aiutiamo a raggiungere la Polonia.</div>
+   <div class="trust-row"><span><b class="check">✓</b> Immobili illimitati</span><span><b class="check">✓</b> Annunci in polacco e inglese</span><span><b class="check">✓</b> Nessuna commissione sulle vendite</span></div>
+  </div>
+  <div class="hero-art">
+   <!-- Illustrazione SVG originale: portale immobiliare e collegamento Italia-Polonia -->
+   <svg viewBox="0 0 640 520" role="img" aria-label="Illustrazione del portale Ponte Dom con una casa italiana, mappa e collegamento digitale con la Polonia">
+    <defs><linearGradient id="hg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#eee8dc"/><stop offset="1" stop-color="#f3eee4"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#234d40" flood-opacity=".12"/></filter></defs>
+    <rect x="18" y="24" width="604" height="465" rx="35" fill="url(#hg)"/>
+    <circle cx="500" cy="105" r="52" fill="#f3dcae" opacity=".8"/><path d="M56 389 Q150 320 242 384 T430 370 T600 385 V460 H56Z" fill="#ded7ca"/>
+    <path d="M75 411 Q155 370 246 408 T425 405 T590 410" fill="none" stroke="#c5bba9" stroke-width="4"/>
+    <g filter="url(#sh)">
+     <rect x="69" y="105" width="306" height="250" rx="18" fill="#fff"/>
+     <rect x="69" y="105" width="306" height="42" rx="18" fill="#08243f"/><rect x="69" y="130" width="306" height="17" fill="#08243f"/>
+     <circle cx="91" cy="126" r="4" fill="#e9c987"/><circle cx="105" cy="126" r="4" fill="#e9c987"/><circle cx="119" cy="126" r="4" fill="#e9c987"/>
+     <text x="143" y="131" font-size="12" font-weight="700" fill="#fff">PONTE DOM</text>
+     <rect x="89" y="165" width="266" height="120" rx="11" fill="#f1eee8"/>
+     <path d="M108 248 L170 191 L234 248 V272 H108Z" fill="#b99a69"/><path d="M98 248 L170 180 L244 248" fill="none" stroke="#8c704a" stroke-width="8" stroke-linejoin="round"/>
+     <rect x="157" y="229" width="28" height="43" rx="3" fill="#fff2d8"/><rect x="119" y="224" width="23" height="19" rx="2" fill="#fbfaf6"/><rect x="198" y="224" width="23" height="19" rx="2" fill="#fbfaf6"/>
+     <rect x="258" y="185" width="78" height="11" rx="5" fill="#d8d4ca"/><rect x="258" y="206" width="61" height="8" rx="4" fill="#d8d4ca"/><rect x="258" y="225" width="74" height="8" rx="4" fill="#d8d4ca"/>
+     <rect x="89" y="302" width="266" height="32" rx="8" fill="#f7f4ed"/><text x="103" y="323" font-size="11" fill="#173b5b" font-weight="700">Nuove opportunità in Polonia</text>
+    </g>
+    <g filter="url(#sh)"><rect x="392" y="192" width="190" height="185" rx="22" fill="#fff"/><text x="414" y="222" font-size="12" font-weight="800" fill="#08243f">UN PONTE TRA DUE PAESI</text>
+     <circle cx="446" cy="279" r="32" fill="#eee8dc"/><path d="M432 263 h9 v32 h-9z" fill="#087448"/><path d="M441 263 h9 v32 h-9z" fill="#fff"/><path d="M450 263 h9 v32 h-9z" fill="#c92332"/>
+     <circle cx="530" cy="279" r="32" fill="#edf0f2"/><path d="M516 263 h28 v16 h-28z" fill="#fff"/><path d="M516 279 h28 v16 h-28z" fill="#c92332"/>
+     <path d="M480 279 H496" stroke="#b99a69" stroke-width="4" stroke-linecap="round"/><path d="M490 272 L498 279 L490 286" fill="none" stroke="#b99a69" stroke-width="3"/>
+     <text x="487" y="337" text-anchor="middle" font-size="11" fill="#6d7883">Immobili italiani</text><text x="487" y="352" text-anchor="middle" font-size="11" fill="#6d7883">per compratori polacchi</text>
+    </g>
+    <g><rect x="395" y="80" width="144" height="58" rx="14" fill="#fff" filter="url(#sh)"/><circle cx="417" cy="109" r="10" fill="#e5e0d5"/><path d="M412 109 l4 4 7 -8" fill="none" stroke="#173b5b" stroke-width="2.5"/><text x="435" y="106" font-size="11" font-weight="800" fill="#08243f">Visibilità</text><text x="435" y="121" font-size="10" fill="#6d7883">internazionale</text></g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section id="opportunita">
+ <div class="container market-grid">
+  <div class="market-copy">
+   <div class="eyebrow">Una nuova opportunità</div>
+   <h2>Il compratore polacco cerca una casa in Italia. Fatti trovare.</h2>
+   <p>Chi sogna una proprietà in Italia non conosce sempre tutte le regioni, le località e le opportunità disponibili. Ponte Dom nasce per avvicinare questi compratori al patrimonio immobiliare italiano e aiutare le agenzie a presentare i propri immobili a un nuovo pubblico.</p>
+   <p>Dalle Alpi alla Sicilia, dai laghi ai borghi storici, dalle località di mare alle zone di campagna: il progetto valorizza le opportunità di tutto il territorio nazionale.</p>
+   <a class="btn" href="./iscrizione/" data-register>Presenta la tua agenzia <span>→</span></a>
+  </div>
+  <div class="market-visual">
+   <!-- Illustrazione originale di ricerca immobiliare lato utente: tutti i testi UI in polacco -->
+   <svg viewBox="0 0 600 470" role="img" aria-label="Anteprima in lingua polacca della ricerca di immobili sul portale Ponte Dom">
+    <rect x="12" y="12" width="576" height="446" rx="28" fill="#edf4ef"/>
+    <rect x="42" y="42" width="516" height="386" rx="18" fill="#fff" stroke="#e7e1d7"/>
+    <rect x="42" y="42" width="516" height="58" rx="18" fill="#08243f"/><rect x="42" y="80" width="516" height="20" fill="#08243f"/>
+    <text x="68" y="78" font-size="19" font-weight="850" fill="#fff">PONTE DOM</text><text x="530" y="77" text-anchor="end" font-size="11" fill="#d8e6de">Nieruchomości we Włoszech</text>
+    <text x="68" y="139" font-size="22" font-weight="800" fill="#08243f">Znajdź swój dom we Włoszech</text><text x="68" y="160" font-size="11" fill="#718079">Opowiedz nam, jakiej nieruchomości szukasz.</text>
+    <text x="68" y="195" font-size="11" font-weight="700" fill="#42564e">Gdzie chcesz zamieszkać?</text>
+    <rect x="68" y="205" width="214" height="40" rx="8" fill="#fff" stroke="#e7e1d7"/><text x="82" y="230" font-size="12" fill="#6c7d74">Wybierz region</text><path d="M261 221 l6 6 6 -6" fill="none" stroke="#718079" stroke-width="1.5"/>
+    <text x="300" y="195" font-size="11" font-weight="700" fill="#42564e">Budżet</text><rect x="300" y="205" width="230" height="40" rx="8" fill="#fff" stroke="#e7e1d7"/><text x="314" y="230" font-size="12" fill="#6c7d74">Do 250 000 €</text>
+    <text x="68" y="273" font-size="11" font-weight="700" fill="#42564e">Co jest dla Ciebie ważne?</text>
+    <rect x="68" y="284" width="105" height="33" rx="16" fill="#f2eee6"/><text x="120" y="305" text-anchor="middle" font-size="11" font-weight="700" fill="#173b5b">Blisko morza</text>
+    <rect x="181" y="284" width="105" height="33" rx="16" fill="#f7f2e8"/><text x="233" y="305" text-anchor="middle" font-size="11" font-weight="700" fill="#8a6935">W górach</text>
+    <rect x="294" y="284" width="105" height="33" rx="16" fill="#edf1f7"/><text x="346" y="305" text-anchor="middle" font-size="11" font-weight="700" fill="#506a8c">Nad jeziorem</text>
+    <rect x="68" y="343" width="462" height="48" rx="10" fill="#173b5b"/><text x="299" y="373" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Znajdź nieruchomości</text>
+    <text x="68" y="410" font-size="9" fill="#87958d">Przykładowy widok interfejsu użytkownika w języku polskim</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="section-soft" id="vantaggi">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow">Un progetto pensato per le agenzie</div><h2>Tu conosci gli immobili. Ponte Dom ti aiuta a raggiungere nuovi clienti.</h2><p>Un canale digitale che combina presenza online, contenuti multilingue e supporto operativo per rendere più semplice l'accesso al mercato polacco.</p></div>
+  <div class="features">
+   <article class="feature"><div class="feature-icon">◎</div><h3>Nuova visibilità</h3><p>Presenta il tuo portafoglio immobiliare a persone polacche interessate ad acquistare una proprietà in Italia.</p></article>
+   <article class="feature"><div class="feature-icon">文</div><h3>Annunci in polacco e inglese</h3><p>Fornisci i contenuti in italiano: ci occupiamo delle versioni linguistiche e dell'adattamento al pubblico polacco.</p></article>
+   <article class="feature"><div class="feature-icon">↔</div><h3>Supporto nella comunicazione</h3><p>Quando necessario, il team Ponte Dom può facilitare il contatto con i potenziali clienti in lingua polacca.</p></article>
+   <article class="feature"><div class="feature-icon">▤</div><h3>Pubblicazione semplice</h3><p>Ti affianchiamo nel caricamento iniziale degli immobili. Stiamo sviluppando collegamenti con i CRM immobiliari.</p></article>
+   <article class="feature"><div class="feature-icon">⌖</div><h3>Tutta Italia</h3><p>Puoi presentare immobili in qualsiasi regione italiana, senza limitazioni geografiche del progetto.</p></article>
+   <article class="feature"><div class="feature-icon">∞</div><h3>Immobili illimitati</h3><p>L'abbonamento consente di pubblicare un numero illimitato di annunci, senza commissioni sulle vendite.</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="strumenti">
+ <div class="container product-grid">
+  <div class="product-copy">
+   <div class="eyebrow">La tua presenza digitale</div>
+   <h2>Un pannello chiaro per seguire la tua attività su Ponte Dom.</h2>
+   <p>Le agenzie potranno consultare le informazioni e le statistiche disponibili attraverso un'area dedicata, con un'interfaccia in italiano.</p>
+   <ul>
+    <li>Riepilogo degli immobili pubblicati.</li>
+    <li>Statistiche di visualizzazione e interesse, quando disponibili.</li>
+    <li>Consultazione dei dati principali dell'attività.</li>
+    <li>Gestione dei riferimenti dell'agenzia e dei propri contenuti.</li>
+   </ul>
+   <p><strong>Nota:</strong> le schermate qui mostrate sono concept grafici a scopo illustrativo. Le funzioni e le metriche effettivamente disponibili dipenderanno dal rilascio del pannello.</p>
+  </div>
+  <div class="dashboard-frame">
+   <!-- Concept dashboard agenzie: testi e metriche in italiano -->
+   <svg viewBox="0 0 680 500" role="img" aria-label="Concept del pannello di controllo per le agenzie, in italiano, con immobili pubblicati e statistiche">
+    <rect width="680" height="500" fill="#f5f7f5"/>
+    <rect width="680" height="60" fill="#08243f"/><text x="28" y="38" font-size="19" font-weight="850" fill="#fff">PONTE DOM</text><text x="650" y="36" text-anchor="end" font-size="11" fill="#d6e5dc">AREA AGENZIA</text>
+    <rect x="18" y="80" width="145" height="397" rx="12" fill="#fff" stroke="#e7e1d7"/>
+    <text x="36" y="116" font-size="12" font-weight="800" fill="#08243f">MENU</text>
+    <rect x="29" y="132" width="123" height="34" rx="7" fill="#f2eee6"/><text x="43" y="154" font-size="11" font-weight="700" fill="#173b5b">Panoramica</text>
+    <text x="43" y="193" font-size="11" fill="#66776e">I miei immobili</text><text x="43" y="230" font-size="11" fill="#66776e">Statistiche</text><text x="43" y="267" font-size="11" fill="#66776e">Profilo agenzia</text><text x="43" y="304" font-size="11" fill="#66776e">Assistenza</text>
+    <text x="190" y="104" font-size="20" font-weight="800" fill="#08243f">Panoramica</text><text x="190" y="124" font-size="10" fill="#7a8981">Riepilogo dell'attività della tua agenzia</text>
+    <rect x="190" y="145" width="142" height="90" rx="11" fill="#fff" stroke="#e7e1d7"/><text x="207" y="170" font-size="10" fill="#78877f">Immobili pubblicati</text><text x="207" y="207" font-size="27" font-weight="850" fill="#08243f">128</text>
+    <rect x="345" y="145" width="142" height="90" rx="11" fill="#fff" stroke="#e7e1d7"/><text x="362" y="170" font-size="10" fill="#78877f">Visualizzazioni</text><text x="362" y="207" font-size="27" font-weight="850" fill="#08243f">3.420</text>
+    <rect x="500" y="145" width="160" height="90" rx="11" fill="#fff" stroke="#e7e1d7"/><text x="517" y="170" font-size="10" fill="#78877f">Contatti ricevuti</text><text x="517" y="207" font-size="27" font-weight="850" fill="#08243f">24</text>
+    <rect x="190" y="254" width="470" height="205" rx="12" fill="#fff" stroke="#e7e1d7"/>
+    <text x="210" y="282" font-size="13" font-weight="800" fill="#08243f">Andamento delle visualizzazioni</text><text x="640" y="282" text-anchor="end" font-size="9" fill="#8a9890">Ultimi 30 giorni</text>
+    <path d="M220 411 H635 M220 370 H635 M220 329 H635" stroke="#edf1ed" stroke-width="1"/>
+    <path d="M220 400 C260 390 270 365 305 374 S365 348 395 355 S450 315 480 330 S535 295 565 315 S610 292 635 300" fill="none" stroke="#173b5b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M220 400 C260 390 270 365 305 374 S365 348 395 355 S450 315 480 330 S535 295 565 315 S610 292 635 300 V430 H220Z" fill="#eee8dc" opacity=".65"/>
+    <text x="220" y="446" font-size="9" fill="#87958d">1 giu</text><text x="410" y="446" font-size="9" fill="#87958d">15 giu</text><text x="635" y="446" text-anchor="end" font-size="9" fill="#87958d">30 giu</text>
+    <text x="190" y="487" font-size="9" fill="#87958d">Dati dimostrativi: non rappresentano risultati reali o garantiti.</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="section-green" id="offerta">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow" style="color:#e4c78f">Un'unica offerta, condizioni chiare</div><h2>Entra in Ponte Dom e apri la tua agenzia al mercato polacco.</h2><p>Un solo pacchetto di adesione, con abbonamento annuale e quota iniziale di iscrizione. Nessuna offerta a step e nessuna commissione sulle vendite.</p></div>
+  <div class="offer-wrap">
+   <div class="offer-card">
+    <div class="offer-top"><div><h3>Adesione Ponte Dom</h3><p>La soluzione completa per presentare la tua agenzia e i tuoi immobili in Polonia.</p></div><div class="offer-tag">OFFERTA UNICA</div></div>
+    <div class="offer-main">
+     <div class="price-line"><div class="price">200 €</div><div class="per">/ mese</div></div>
+     <div class="price-note">Abbonamento con vincolo minimo di 12 mesi · IVA esclusa</div>
+     <div class="offer-includes">
+      <div class="include"><b>✓</b><span>Pubblicazione di <strong>immobili illimitati</strong>.</span></div>
+      <div class="include"><b>✓</b><span>Presenza della tua agenzia sul portale.</span></div>
+      <div class="include"><b>✓</b><span>Annunci tradotti in polacco e inglese.</span></div>
+      <div class="include"><b>✓</b><span>Adattamento dei contenuti al pubblico polacco.</span></div>
+      <div class="include"><b>✓</b><span>Supporto linguistico in polacco, quando necessario.</span></div>
+      <div class="include"><b>✓</b><span>Supporto al caricamento iniziale degli immobili.</span></div>
+      <div class="include"><b>✓</b><span>QR Code personalizzato e relativa app.</span></div>
+      <div class="include"><b>✓</b><span>Attivazione del QR con i dati forniti in fase di iscrizione.</span></div>
+     </div>
+     <div class="registration-fee"><div><strong>Quota una tantum di iscrizione al portale</strong><span>Comprende l'attivazione del QR Code personalizzato e l'accesso alla relativa app, utilizzando i dati comunicati in fase di iscrizione.</span></div><div class="fee">200 €</div></div>
+     <div class="terms"><strong>Condizioni economiche</strong><br>200 € al mese, più IVA ove dovuta, per un periodo minimo di 12 mesi, più 200 € una tantum per l'iscrizione al portale. Fatturazione mensile e modalità di pagamento online o bonifico.</div>
+    </div>
+    <div class="offer-bottom"><p>Nessuna commissione sulle vendite.<br>Nessun budget pubblicitario aggiuntivo obbligatorio.</p><a class="btn" href="./iscrizione/" data-register>Avvia l'iscrizione <span>→</span></a></div>
+   </div>
+   <p class="offer-footnote">Le schermate del pannello e le statistiche mostrate in questa pagina sono esempi illustrativi. Le funzionalità definitive saranno quelle effettivamente rese disponibili da Ponte Dom. L'adesione non costituisce garanzia di richieste o vendite.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section-soft">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow">Pochi passaggi</div><h2>Come funziona l'iscrizione</h2><p>Ci fornisci le informazioni della tua agenzia: useremo gli stessi dati per predisporre la tua presenza e attivare il QR Code.</p></div>
+  <div class="steps">
+   <article class="step"><h3>Compili il questionario</h3><p>Inserisci i dati dell'agenzia, i contatti e le informazioni necessarie per l'iscrizione.</p></article>
+   <article class="step"><h3>Completi il pagamento</h3><p>Confermi l'adesione all'offerta unica: abbonamento minimo di 12 mesi e quota una tantum di iscrizione, IVA esclusa.</p></article>
+   <article class="step"><h3>Attiviamo la tua presenza</h3><p>Organizziamo la pubblicazione degli immobili e attiviamo il QR Code usando i dati forniti nel questionario di iscrizione.</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow">Hai qualche domanda?</div><h2>Domande frequenti</h2><p>Le informazioni essenziali per valutare l'adesione a Ponte Dom.</p></div>
+  <div class="faq">
+   <details><summary>Qual è il costo per aderire a Ponte Dom?</summary><p>L'offerta unica prevede un abbonamento di 200 € al mese, con vincolo minimo di 12 mesi, e una quota una tantum di iscrizione al portale di 200 €. Gli importi sono IVA esclusa.</p></details>
+   <details><summary>Qual è l'impegno minimo?</summary><p>L'abbonamento ha una durata minima di 12 mesi. Il costo dell'abbonamento per il primo anno è quindi pari a 2.400 €, a cui si aggiungono 200 € una tantum per l'iscrizione. Importi IVA esclusa.</p></details>
+   <details><summary>Quanti immobili posso pubblicare?</summary><p>L'abbonamento consente di pubblicare un numero illimitato di immobili.</p></details>
+   <details><summary>Devo tradurre personalmente gli annunci?</summary><p>No. Puoi fornire i contenuti in italiano: Ponte Dom prevede la traduzione degli annunci in polacco e inglese e l'adattamento dei testi al pubblico di riferimento.</p></details>
+   <details><summary>A cosa serve la quota una tantum di iscrizione?</summary><p>La quota di 200 € viene pagata una sola volta e dà diritto al QR Code personalizzato e alla relativa app. Il QR Code viene attivato utilizzando gli stessi dati che hai fornito al momento dell'iscrizione.</p></details>
+   <details><summary>Devo conoscere il polacco per lavorare con i clienti?</summary><p>No. Quando necessario, il team Ponte Dom può supportarti nella comunicazione in lingua polacca.</p></details>
+   <details><summary>Posso pubblicare immobili in qualsiasi regione italiana?</summary><p>Sì. Ponte Dom è pensato per valorizzare immobili in tutte le regioni italiane.</p></details>
+   <details><summary>Ci sono commissioni sulle vendite?</summary><p>No. Ponte Dom non applica commissioni sulle vendite degli immobili.</p></details>
+   <details><summary>Il portale garantisce la vendita degli immobili?</summary><p>No. Ponte Dom è un canale di visibilità e contatto commerciale. Le richieste e le eventuali vendite dipendono da diversi fattori, tra cui tipologia, prezzo e attrattività degli immobili e interesse dei compratori.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="final-cta">
+ <div class="container"><div class="eyebrow">Il prossimo passo</div><h2>La tua prossima opportunità potrebbe arrivare dalla Polonia.</h2><p>Non devi aprire una sede all'estero né costruire da solo una presenza multilingue. Inizia con Ponte Dom e presenta i tuoi immobili a un nuovo pubblico.</p><a class="btn" href="./iscrizione/" data-register>Iscrivi la tua agenzia <span>→</span></a><div class="micro">200 € / mese · minimo 12 mesi + 200 € una tantum · IVA esclusa</div></div>
+</section>
+</main>
+
+<footer><div class="container footer-inner"><div><img src="../../logo.jpeg" alt="Ponte Dom" style="width:190px;height:auto;display:block;background:#fff;padding:6px"><div class="footer-small">Il ponte digitale tra le agenzie italiane e i compratori polacchi.</div></div><div class="footer-small"><a href="../../it/">Visita il portale immobiliare Ponte Dom</a><br>© <span id="year">2026</span> Ponte Dom. Tutti i diritti riservati.</div></div></footer>
+
+<script src="./agency-landing.js" defer></script>
+</body>
+</html>
