@@ -1,0 +1,28 @@
+name: Verify agency landing and checkout
+
+on:
+  pull_request:
+    paths:
+      - 'it/agenzie/**'
+      - 'index.html'
+      - 'scripts/test-agency-landing.mjs'
+      - '.github/workflows/test-agency-landing.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  agency-landing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/test-agency-landing.mjs
+      - run: node scripts/verify-i18n.mjs
+      - run: node scripts/test-property-pages.mjs

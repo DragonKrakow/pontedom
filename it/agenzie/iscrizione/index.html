@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Iscrizione agenzia | Ponte Dom</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f8f6f1;color:#172b40;font:16px/1.6 Arial,Helvetica,sans-serif}a{color:#08243f;text-underline-offset:3px}
+    header{background:white;border-bottom:1px solid #e7e1d7;padding:15px 20px}header div{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}header img{width:160px;height:auto;display:block}
+    main{max-width:980px;margin:50px auto;padding:0 20px 50px}.layout{display:grid;grid-template-columns:1fr .85fr;gap:24px;align-items:start}
+    .card{background:white;border:1px solid #e7e1d7;padding:32px;border-radius:8px;box-shadow:0 12px 40px #08243f0a}h1,h2{font-family:Georgia,serif;color:#08243f;line-height:1.15;margin:0 0 15px}h1{font-size:clamp(2rem,4vw,2.7rem)}h2{font-size:1.5rem}
+    p{margin:0 0 18px}.note{font-size:.9rem;color:#596a77}.notice{background:#fff8e9;border:1px solid #e4d1aa;color:#5d4b28;padding:14px;border-radius:5px;margin:18px 0}
+    label{display:flex;align-items:flex-start;gap:10px;font-size:.95rem;margin:20px 0}label input{margin-top:5px;width:18px;height:18px;flex-shrink:0;accent-color:#08243f}button{background:#08243f;color:white;font:inherit;font-weight:bold;padding:14px 18px;width:100%;border:0;border-radius:4px;cursor:pointer}button:disabled{background:#c1c6cb;color:#334155;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b99a69;outline-offset:3px}
+    dl{margin:18px 0}dl div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e7e1d7;padding:12px 0}dt{font-weight:bold}dd{margin:0;text-align:right;white-space:nowrap}dl .total{font-weight:bold;font-size:1.08rem}#status{margin-top:16px;min-height:1.5em}#status[data-kind="error"]{color:#9e2525}#status[data-kind="ok"]{color:#087448}[hidden]{display:none!important}
+    @media(max-width:720px){main{margin:24px auto}.layout{grid-template-columns:1fr;gap:16px}.card{padding:22px}header img{width:130px}header a{font-size:.9rem}}
+  </style>
+</head>
+<body>
+  <header><div><a href="../" aria-label="Ponte Dom – Area agenzie"><img src="../../../logo.jpeg" alt="Ponte Dom"></a><a href="../">Torna all'offerta</a></div></header>
+  <main>
+    <div class="layout">
+      <section class="card" aria-labelledby="registration-title">
+        <h1 id="registration-title">Iscrivi la tua agenzia</h1>
+        <p>Inserirai i dati dell’agenzia e della persona di riferimento, la Partita IVA, l’indirizzo di fatturazione, il telefono e l’email direttamente su Stripe Checkout.</p>
+        <div class="notice"><strong>Ambiente di prova.</strong> Usa esclusivamente dati e carte di test, non dati reali. Nessun addebito reale e nessuna attivazione dell’agenzia.</div>
+        <form id="checkout-form">
+          <label><input id="accepted" type="checkbox" required>Ho letto le condizioni economiche previste (12 mesi minimi) e comprendo che questa procedura è solo una prova.</label>
+          <button type="submit" id="start" disabled>Prosegui su Stripe Checkout (test)</button>
+        </form>
+        <div id="status" role="status" aria-live="polite">Verifica della disponibilità del checkout…</div>
+        <noscript><p>Attiva JavaScript per verificare la disponibilità e continuare su Stripe.</p></noscript>
+        <p class="note">I dati di pagamento vengono inseriti solo nella pagina sicura di Stripe. Il test non crea un account attivo su Ponte Dom.</p>
+      </section>
+      <aside class="card" aria-labelledby="summary-title">
+        <h2 id="summary-title">Riepilogo dell’offerta</h2>
+        <dl>
+          <div><dt>Abbonamento mensile</dt><dd>200 €</dd></div>
+          <div><dt>Quota di iscrizione una tantum</dt><dd>200 €</dd></div>
+          <div class="total"><dt>Primo mese + iscrizione</dt><dd>400 €</dd></div>
+          <div><dt>Impegno minimo (12 mesi + iscrizione)</dt><dd>2.600 €</dd></div>
+        </dl>
+        <p class="note">Tutti gli importi sono IVA esclusa. Le imposte applicabili vengono calcolate nel checkout. I pagamenti successivi sono mensili; l’attivazione reale e le condizioni del contratto saranno confermate prima del lancio.</p>
+      </aside>
+    </div>
+  </main>
+  <script src="./checkout.js" defer></script>
+</body>
+</html>
